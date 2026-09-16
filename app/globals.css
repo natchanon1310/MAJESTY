@@ -1,26 +1,1432 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,0;0,700;1,400&display=swap');
+
 @import "tailwindcss";
 
+/* =========================================================
+   MAJESTY — DESIGN SYSTEM
+   Luxury Travel / Concierge Portal
+========================================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-cream: #faf8f5;
+  --bg-soft: #f3eee7;
+  --bg-card: #ffffff;
+
+  --dark: #2b2621;
+  --dark-soft: #403831;
+
+  --muted: #8e8276;
+  --muted-light: #a69c92;
+
+  --gold: #b18f52;
+  --gold-dark: #8e6c35;
+  --gold-light: #d6bd8a;
+
+  --line: rgba(43, 38, 33, 0.1);
+  --line-light: rgba(43, 38, 33, 0.07);
+
+  --success: #39805a;
+
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-serif: "Playfair Display", serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* =========================================================
+   BASE
+========================================================= */
+
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-cream);
+  color: var(--dark);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--gold);
+  color: #fff;
+}
+
+/* =========================================================
+   MAJESTY ROOT
+========================================================= */
+
+.majesty-page {
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(177, 143, 82, 0.035),
+      transparent 35%
+    ),
+    var(--bg-cream);
+  color: var(--dark);
+  font-family: var(--font-sans);
+}
+
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
+
+.majesty-page h1,
+.majesty-page h2,
+.majesty-page h3,
+.majesty-page h4,
+.majesty-page .font-serif {
+  font-family: var(--font-serif);
+  color: var(--dark);
+}
+
+.majesty-page h1,
+.majesty-page h2,
+.majesty-page h3,
+.majesty-page h4,
+.majesty-page p {
+  margin-top: 0;
+}
+
+.majesty-page .text-white {
+  color: var(--dark) !important;
+}
+
+.majesty-page .text-slate-100,
+.majesty-page .text-slate-200 {
+  color: var(--dark) !important;
+}
+
+.majesty-page .text-slate-300 {
+  color: #625a53 !important;
+}
+
+.majesty-page .text-slate-400,
+.majesty-page .text-slate-500 {
+  color: var(--muted) !important;
+}
+
+.majesty-page .text-amber-200,
+.majesty-page .text-amber-300,
+.majesty-page .text-amber-400,
+.majesty-page .text-amber-500 {
+  color: var(--gold) !important;
+}
+
+/* =========================================================
+   PAGE CONTAINER
+========================================================= */
+
+.majesty-page .majesty-container {
+  width: min(1440px, calc(100% - 80px));
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/*
+   รองรับกรณี Component ยังใช้ <main> ธรรมดา
+   ภายใต้ .majesty-page
+*/
+
+.majesty-page > main {
+  width: min(1440px, calc(100% - 80px));
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 42px 0 100px;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.majesty-page > header,
+.majesty-header {
+  width: 100%;
+  min-height: 82px;
+
+  display: flex;
+  align-items: center;
+
+  background: rgba(250, 248, 245, 0.92);
+  border-bottom: 1px solid var(--line);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.majesty-page > header {
+  padding: 0 48px;
+}
+
+.majesty-header {
+  padding: 0 48px;
+}
+
+/* Header inner */
+
+.majesty-page > header > div,
+.majesty-header > div {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+}
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.majesty-page .brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--dark);
+}
+
+.majesty-page .brand-name {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--dark);
+}
+
+.majesty-page .brand-subtitle {
+  margin-top: 2px;
+  font-size: 8px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Logo */
+
+.majesty-page > header .bg-gradient-to-tr,
+.majesty-header .bg-gradient-to-tr {
+  background:
+    linear-gradient(
+      135deg,
+      var(--gold-dark),
+      var(--gold),
+      var(--gold-light)
+    ) !important;
+
+  color: #fff !important;
+  box-shadow: 0 8px 25px rgba(177, 143, 82, 0.18);
+}
+
+/* =========================================================
+   HEADER NAV
+========================================================= */
+
+.majesty-page header nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.majesty-page header nav button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+
+  padding: 9px 18px;
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.majesty-page header nav button:hover,
+.majesty-page header nav button.active {
+  background: #fff;
+  color: var(--dark);
+  box-shadow: 0 3px 12px rgba(43, 38, 33, 0.06);
+}
+
+/* =========================================================
+   HEADER STATUS / CURRENCY / ADMIN
+========================================================= */
+
+.majesty-page .cart-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 7px 13px;
+
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.7);
+
+  color: var(--muted);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   DECORATIVE BACKDROP
+========================================================= */
+
+.majesty-page .bg-editorial-text {
+  position: fixed;
+  top: 14vh;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  font-family: var(--font-serif);
+  font-size: 14vw;
+  font-weight: 700;
+
+  color: rgba(43, 38, 33, 0.025);
+
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+
+  pointer-events: none;
+  user-select: none;
+
+  z-index: 0;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.majesty-page .majesty-hero {
+  position: relative;
+  overflow: hidden;
+
+  min-height: 350px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 64px 72px;
+
+  border: 1px solid rgba(177, 143, 82, 0.18);
+  border-radius: 32px;
+
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(177, 143, 82, 0.14),
+      transparent 32%
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #faf8f5 55%,
+      #f0e8dc 100%
+    );
+
+  box-shadow:
+    0 25px 70px rgba(43, 38, 33, 0.07);
+}
+
+.majesty-page .majesty-hero h1 {
+  max-width: 900px;
+
+  margin-bottom: 18px;
+
+  font-family: var(--font-serif);
+  font-size: clamp(44px, 5vw, 76px);
+  font-weight: 500;
+
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+
+  color: var(--dark) !important;
+}
+
+.majesty-page .majesty-hero p {
+  max-width: 620px;
+
+  color: var(--muted) !important;
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.majesty-page .majesty-hero .hero-label {
+  margin-bottom: 12px;
+
+  color: var(--gold);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   HERO — SUPPORT OLD TAILWIND HERO
+========================================================= */
+
+.majesty-page .bg-gradient-to-r.from-slate-900 {
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(177, 143, 82, 0.14),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #faf8f5 55%,
+      #f0e8dc 100%
+    ) !important;
+
+  border-color: rgba(177, 143, 82, 0.18) !important;
+  box-shadow: 0 25px 70px rgba(43, 38, 33, 0.07);
+}
+
+.majesty-page .bg-gradient-to-r.from-slate-900 h1 {
+  color: var(--dark) !important;
+}
+
+.majesty-page .bg-gradient-to-r.from-slate-900 p {
+  color: var(--muted) !important;
+}
+
+/* =========================================================
+   GOLD
+========================================================= */
+
+.majesty-page .text-amber-400\/70,
+.majesty-page .text-amber-400\/90 {
+  color: rgba(177, 143, 82, 0.9) !important;
+}
+
+.majesty-page .text-amber-300\/90 {
+  color: var(--gold) !important;
+}
+
+.majesty-page .bg-amber-400,
+.majesty-page .bg-amber-500,
+.majesty-page .bg-amber-600 {
+  background: var(--gold) !important;
+  color: #fff !important;
+}
+
+.majesty-page .bg-amber-400\/10,
+.majesty-page .bg-amber-500\/10 {
+  background: rgba(177, 143, 82, 0.1) !important;
+}
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.majesty-page .majesty-section {
+  position: relative;
+  z-index: 1;
+
+  margin-top: 52px;
+}
+
+.majesty-page .majesty-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  margin-bottom: 20px;
+}
+
+.majesty-page .majesty-section-title {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.majesty-page .majesty-section-subtitle {
+  margin-top: 6px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   SEARCH PANEL
+========================================================= */
+
+.majesty-page .majesty-search {
+  position: relative;
+  z-index: 5;
+
+  background: rgba(255, 255, 255, 0.96);
+
+  border: 1px solid var(--line);
+  border-radius: 24px;
+
+  padding: 22px;
+
+  box-shadow:
+    0 18px 50px rgba(43, 38, 33, 0.06);
+}
+
+.majesty-page .majesty-search-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(150px, 1.1fr)
+    minmax(150px, 1.1fr)
+    minmax(150px, 0.9fr)
+    minmax(150px, 1fr)
+    180px;
+
+  gap: 12px;
+
+  align-items: end;
+}
+
+.majesty-page .majesty-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.majesty-page .majesty-field label {
+  color: var(--muted);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.majesty-page .majesty-field input,
+.majesty-page .majesty-field select,
+.majesty-page .majesty-field textarea {
+  width: 100%;
+
+  min-height: 44px;
+
+  padding: 10px 13px;
+
+  border: 1px solid rgba(43, 38, 33, 0.12);
+  border-radius: 12px;
+
+  background: #fff;
+
+  color: var(--dark);
+
+  outline: none;
+
+  font-size: 12px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.majesty-page .majesty-field input:focus,
+.majesty-page .majesty-field select:focus,
+.majesty-page .majesty-field textarea:focus {
+  border-color: var(--gold) !important;
+
+  box-shadow:
+    0 0 0 3px rgba(177, 143, 82, 0.1);
+}
+
+/* Existing Tailwind inputs */
+
+.majesty-page input,
+.majesty-page select,
+.majesty-page textarea {
+  color: var(--dark);
+}
+
+.majesty-page input::placeholder,
+.majesty-page textarea::placeholder {
+  color: var(--muted-light);
+}
+
+.majesty-page option {
+  background: #fff;
+  color: var(--dark);
+}
+
+/* =========================================================
+   PRIMARY BUTTON
+========================================================= */
+
+.majesty-page .majesty-primary {
+  min-height: 44px;
+
+  padding: 10px 22px;
+
+  border: 0;
+  border-radius: 12px;
+
+  background: var(--dark);
+
+  color: #fff;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.majesty-page .majesty-primary:hover {
+  background: var(--dark-soft);
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 8px 22px rgba(43, 38, 33, 0.12);
+}
+
+/* Existing Tailwind buttons */
+
+.majesty-page button.bg-amber-500,
+.majesty-page button.bg-amber-400 {
+  background: var(--dark) !important;
+  color: #fff !important;
+  box-shadow: none;
+}
+
+.majesty-page button.bg-amber-500:hover,
+.majesty-page button.bg-amber-400:hover {
+  background: var(--dark-soft) !important;
+}
+
+/* =========================================================
+   FLIGHT RESULTS
+========================================================= */
+
+.majesty-page .majesty-flight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.majesty-page .majesty-flight-card {
+  display: grid;
+
+  grid-template-columns:
+    190px
+    minmax(300px, 1fr)
+    150px
+    130px;
+
+  align-items: center;
+
+  min-height: 110px;
+
+  padding: 18px 24px;
+
+  background: #fff;
+
+  border: 1px solid var(--line);
+  border-radius: 18px;
+
+  box-shadow:
+    0 8px 25px rgba(43, 38, 33, 0.035);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.majesty-page .majesty-flight-card:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(177, 143, 82, 0.4);
+
+  box-shadow:
+    0 15px 40px rgba(43, 38, 33, 0.07);
+}
+
+.majesty-page .majesty-airline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.majesty-page .majesty-airline-logo {
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 44px;
+
+  border-radius: 13px;
+
+  background: var(--dark);
+
+  color: #fff;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.majesty-page .majesty-airline-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.majesty-page .majesty-airline-code {
+  margin-top: 3px;
+
+  color: var(--muted);
+
+  font-size: 10px;
+}
+
+.majesty-page .majesty-flight-route {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.majesty-page .majesty-flight-time {
+  min-width: 65px;
+}
+
+.majesty-page .majesty-flight-time strong {
+  display: block;
+
+  font-size: 20px;
+  line-height: 1;
+
+  font-weight: 700;
+}
+
+.majesty-page .majesty-flight-time span {
+  display: block;
+
+  margin-top: 5px;
+
+  color: var(--muted);
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.majesty-page .majesty-flight-line {
+  flex: 1;
+
+  position: relative;
+
+  height: 1px;
+
+  background: var(--line);
+}
+
+.majesty-page .majesty-flight-line::after {
+  content: "";
+
+  position: absolute;
+
+  right: 0;
+  top: 50%;
+
+  width: 7px;
+  height: 7px;
+
+  transform: translateY(-50%);
+
+  border-radius: 50%;
+
+  background: var(--gold);
+}
+
+.majesty-page .majesty-flight-duration {
+  min-width: 75px;
+
+  text-align: center;
+
+  color: var(--muted);
+
+  font-size: 9px;
+}
+
+.majesty-page .majesty-flight-price {
+  text-align: right;
+}
+
+.majesty-page .majesty-flight-price small {
+  display: block;
+
+  color: var(--muted);
+
+  font-size: 9px;
+}
+
+.majesty-page .majesty-flight-price strong {
+  display: block;
+
+  margin-top: 3px;
+
+  color: var(--gold);
+
+  font-family: var(--font-serif);
+
+  font-size: 21px;
+}
+
+/* Existing flight cards */
+
+.majesty-page .bg-slate-900\/40 {
+  background: #fff !important;
+  border-color: var(--line) !important;
+
+  box-shadow:
+    0 10px 30px rgba(43, 38, 33, 0.04);
+}
+
+.majesty-page .bg-slate-900\/40:hover {
+  border-color: rgba(177, 143, 82, 0.4) !important;
+}
+
+/* =========================================================
+   TOUR GRID
+========================================================= */
+
+.majesty-page .majesty-tour-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 22px;
+}
+
+.majesty-page .majesty-tour-card {
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 380px;
+
+  background: #fff;
+
+  border: 1px solid var(--line);
+  border-radius: 22px;
+
+  box-shadow:
+    0 12px 35px rgba(43, 38, 33, 0.045);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.majesty-page .majesty-tour-card:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(177, 143, 82, 0.35);
+
+  box-shadow:
+    0 25px 60px rgba(43, 38, 33, 0.09);
+}
+
+.majesty-page .majesty-tour-image {
+  position: relative;
+
+  height: 190px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f1ebe2,
+      #ded2c1
+    );
+}
+
+.majesty-page .majesty-tour-image::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      transparent 45%,
+      rgba(43, 38, 33, 0.18)
+    );
+}
+
+.majesty-page .majesty-tour-content {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 20px 22px;
+}
+
+.majesty-page .majesty-tour-label {
+  margin-bottom: 7px;
+
+  color: var(--gold);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.majesty-page .majesty-tour-title {
+  margin-bottom: 7px;
+
+  font-family: var(--font-serif);
+
+  font-size: 21px;
+  font-weight: 600;
+
+  line-height: 1.1;
+}
+
+.majesty-page .majesty-tour-meta {
+  color: var(--gold);
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.majesty-page .majesty-tour-description {
+  margin-top: 9px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.majesty-page .majesty-tour-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-top: auto;
+  padding-top: 18px;
+
+  border-top: 1px solid var(--line-light);
+}
+
+.majesty-page .majesty-tour-price small {
+  display: block;
+
+  color: var(--muted);
+
+  font-size: 9px;
+}
+
+.majesty-page .majesty-tour-price strong {
+  display: block;
+
+  margin-top: 2px;
+
+  color: var(--gold);
+
+  font-family: var(--font-serif);
+
+  font-size: 22px;
+}
+
+/* Existing tilt cards */
+
+.majesty-page .tilt-card {
+  background: #fff !important;
+
+  border-color: var(--line) !important;
+
+  box-shadow:
+    0 18px 50px rgba(43, 38, 33, 0.07);
+}
+
+.majesty-page .tilt-card:hover {
+  border-color: rgba(177, 143, 82, 0.4) !important;
+
+  box-shadow:
+    0 25px 65px rgba(43, 38, 33, 0.11);
+}
+
+/* =========================================================
+   CATEGORY PILLS
+========================================================= */
+
+.majesty-page .majesty-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.majesty-page .majesty-pill {
+  padding: 7px 13px;
+
+  border: 1px solid var(--line);
+
+  border-radius: 999px;
+
+  background: var(--bg-soft);
+
+  color: var(--muted);
+
+  font-size: 10px;
+  font-weight: 600;
+
+  transition: all 0.2s ease;
+}
+
+.majesty-page .majesty-pill:hover {
+  color: var(--dark);
+}
+
+.majesty-page .majesty-pill-active {
+  background: var(--dark);
+  color: #fff;
+  border-color: var(--dark);
+}
+
+/* Existing pills */
+
+.majesty-page .rounded-full.bg-slate-800 {
+  background: var(--bg-soft) !important;
+  color: var(--muted) !important;
+}
+
+.majesty-page .rounded-full.bg-slate-800:hover {
+  color: var(--dark) !important;
+}
+
+.majesty-page .rounded-full.bg-amber-400 {
+  background: var(--dark) !important;
+  color: #fff !important;
+}
+
+/* =========================================================
+   CARDS / PANELS
+========================================================= */
+
+.majesty-page .majesty-card {
+  background: #fff;
+
+  border: 1px solid var(--line);
+
+  box-shadow:
+    0 18px 50px rgba(43, 38, 33, 0.07);
+}
+
+.majesty-page .majesty-card-soft {
+  background: rgba(255, 255, 255, 0.72);
+
+  border: 1px solid var(--line);
+
+  backdrop-filter: blur(14px);
+}
+
+/* =========================================================
+   DARK TAILWIND OVERRIDES
+========================================================= */
+
+.majesty-page .bg-\[\#0d1117\] {
+  background: var(--bg-cream) !important;
+}
+
+.majesty-page .bg-\[\#141922\] {
+  background: #fff !important;
+}
+
+.majesty-page .bg-slate-950 {
+  background: var(--bg-soft) !important;
+}
+
+.majesty-page .bg-slate-900,
+.majesty-page .bg-slate-900\/90,
+.majesty-page .bg-slate-900\/80,
+.majesty-page .bg-slate-900\/60,
+.majesty-page .bg-slate-900\/50,
+.majesty-page .bg-slate-900\/40,
+.majesty-page .bg-slate-900\/30 {
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+
+.majesty-page .bg-slate-800,
+.majesty-page .bg-slate-800\/80,
+.majesty-page .bg-slate-800\/60,
+.majesty-page .bg-slate-800\/40,
+.majesty-page .bg-slate-800\/30 {
+  background: var(--bg-soft) !important;
+}
+
+.majesty-page .bg-slate-700 {
+  background: #d8cec1 !important;
+}
+
+/* =========================================================
+   BORDERS
+========================================================= */
+
+.majesty-page .border-slate-800,
+.majesty-page .border-slate-700,
+.majesty-page .border-slate-800\/80,
+.majesty-page .border-slate-800\/60 {
+  border-color: var(--line) !important;
+}
+
+.majesty-page .border-amber-400,
+.majesty-page .border-amber-500,
+.majesty-page .border-amber-500\/20,
+.majesty-page .border-amber-500\/30,
+.majesty-page .border-amber-500\/40 {
+  border-color: rgba(177, 143, 82, 0.28) !important;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.majesty-page table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  background: #fff;
+
+  color: var(--dark);
+}
+
+.majesty-page thead {
+  background: var(--bg-soft) !important;
+  color: var(--muted) !important;
+}
+
+.majesty-page th {
+  padding: 13px 16px;
+
+  border-bottom: 1px solid var(--line);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+
+  text-align: left;
+}
+
+.majesty-page td {
+  padding: 15px 16px;
+
+  border-bottom: 1px solid var(--line-light);
+
+  font-size: 12px;
+}
+
+.majesty-page tbody tr:hover {
+  background: var(--bg-cream) !important;
+}
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.majesty-page .bg-emerald-950\/40 {
+  background: rgba(47, 125, 82, 0.07) !important;
+
+  border-color: rgba(47, 125, 82, 0.18) !important;
+
+  color: var(--success) !important;
+}
+
+.majesty-page .bg-emerald-500\/10 {
+  background: rgba(47, 125, 82, 0.08) !important;
+}
+
+.majesty-page .text-emerald-400 {
+  color: var(--success) !important;
+}
+
+/* =========================================================
+   MODALS
+========================================================= */
+
+.majesty-page .fixed.inset-0.bg-black\/80 {
+  background: rgba(43, 38, 33, 0.48) !important;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.majesty-page .fixed.inset-0 > div.bg-slate-900 {
+  background: #fff !important;
+
+  border-color: var(--line) !important;
+
+  color: var(--dark);
+
+  box-shadow:
+    0 30px 90px rgba(43, 38, 33, 0.2);
+}
+
+.majesty-page .fixed.inset-0 .text-white {
+  color: var(--dark) !important;
+}
+
+.majesty-page .fixed.inset-0 .text-slate-400 {
+  color: var(--muted) !important;
+}
+
+.majesty-page .fixed.inset-0 .border-slate-800 {
+  border-color: var(--line) !important;
+}
+
+.majesty-page .fixed.inset-0 .border-t {
+  border-color: var(--line) !important;
+}
+
+/* =========================================================
+   SEAT SELECTION
+========================================================= */
+
+.majesty-page .bg-slate-800\/80 {
+  background: var(--bg-soft) !important;
+}
+
+.majesty-page .bg-slate-800\/80:hover {
+  background: #e9e0d5 !important;
+}
+
+.majesty-page .bg-amber-500.text-black {
+  background: var(--gold) !important;
+  color: #fff !important;
+}
+
+/* =========================================================
+   SIGNATURE
+========================================================= */
+
+.majesty-page .bg-slate-950\/40 {
+  background: #f7f3ee !important;
+}
+
+.majesty-page .text-amber-300 {
+  color: var(--gold) !important;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.majesty-page > footer,
+.majesty-page footer {
+  width: 100%;
+
+  padding: 24px 48px;
+
+  border-top: 1px solid var(--line);
+
+  color: var(--muted);
+
+  font-size: 11px;
+}
+
+.majesty-page footer .text-slate-500 {
+  color: var(--muted) !important;
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+.majesty-page ::-webkit-scrollbar {
+  width: 7px;
+}
+
+.majesty-page ::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+
+.majesty-page ::-webkit-scrollbar-thumb {
+  background: #cfc5b8;
+  border-radius: 999px;
+}
+
+.majesty-page ::-webkit-scrollbar-thumb:hover {
+  background: var(--dark);
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 1100px) {
+  .majesty-page > main {
+    width: min(100% - 48px, 1000px);
+  }
+
+  .majesty-page .majesty-search-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .majesty-page .majesty-search-grid > :last-child {
+    grid-column: span 2;
+  }
+
+  .majesty-page .majesty-flight-card {
+    grid-template-columns:
+      160px
+      minmax(240px, 1fr)
+      120px;
+  }
+
+  .majesty-page .majesty-flight-price {
+    grid-column: 3;
+  }
+
+  .majesty-page .majesty-tour-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .majesty-page > header,
+  .majesty-header {
+    padding: 0 20px;
+  }
+
+  .majesty-page > main {
+    width: calc(100% - 32px);
+    padding-top: 24px;
+  }
+
+  .majesty-page .majesty-hero {
+    min-height: 300px;
+    padding: 42px 30px;
+    border-radius: 24px;
+  }
+
+  .majesty-page .majesty-hero h1 {
+    font-size: 42px;
+  }
+
+  .majesty-page .majesty-section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .majesty-page .majesty-search-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .majesty-page .majesty-search-grid > :last-child {
+    grid-column: auto;
+  }
+
+  .majesty-page .majesty-flight-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .majesty-page .majesty-flight-price {
+    grid-column: auto;
+    text-align: left;
+  }
+
+  .majesty-page .majesty-flight-route {
+    width: 100%;
+  }
+
+  .majesty-page .majesty-tour-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .majesty-page .majesty-tour-card {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 640px) {
+  .majesty-page > header {
+    min-height: 70px;
+  }
+
+  .majesty-page > header .flex.items-center.gap-4 {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .majesty-page .brand-name {
+    font-size: 18px;
+  }
+
+  .majesty-page .majesty-hero {
+    padding: 34px 22px;
+  }
+
+  .majesty-page .majesty-hero h1 {
+    font-size: 36px;
+  }
+
+  .majesty-page .majesty-section-title {
+    font-size: 26px;
+  }
+
+  .majesty-page .majesty-flight-route {
+    gap: 10px;
+  }
+
+  .majesty-page footer {
+    padding: 20px;
+  }
 }

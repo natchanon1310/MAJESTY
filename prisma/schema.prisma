@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Booking {
+  id          String   @id @default(cuid())
+  bookingRef  String   @unique
+  clientName  String
+  clientEmail String
+  clientPhone String
+  notes       String?  @db.Text
+  itemName    String
+  amount      Float
+  status      String   @default("PENDING")
+  isSigned    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("bookings")
+}
+
+model Tour {
+  id           String   @id @default(cuid())
+  title        String
+  route        String
+  desc         String   @db.Text
+  price        Float
+  createdAt    DateTime @default(now())
+  imageUrl     String?  @db.Text
+  category     String?  @db.VarChar(50)
+  highlightTag String?  @db.VarChar(255)
+  itinerary    Json?
+
+  @@map("tours")
+}
